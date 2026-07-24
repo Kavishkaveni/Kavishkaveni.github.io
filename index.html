@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavishkaveni Mahendran — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F8F5;
+    --surface: #FFFFFF;
+    --border: #E3E4DB;
+    --text: #16211D;
+    --text-dim: #5C685F;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.65; }
+  a { color: inherit; text-decoration: none; }
+  section { padding: 90px 24px; max-width: 980px; margin: 0 auto; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 40px; background: rgba(247, 248, 245, 0.9);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+  }
+  nav .logo { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+  nav ul { display: flex; gap: 30px; list-style: none; }
+  nav ul li a { font-size: 13.5px; color: var(--text-dim); transition: color 0.2s; }
+  nav ul li a:hover { color: var(--teal); }
+
+  .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 140px 24px 60px; }
+  .hero-inner { max-width: 980px; margin: 0 auto; width: 100%; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--teal); letter-spacing: 0.08em; margin-bottom: 20px; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(40px, 7vw, 68px); font-weight: 500; line-height: 1.08; margin-bottom: 22px; max-width: 760px; }
+  .hero p.tagline { font-size: 18px; color: var(--text-dim); max-width: 540px; margin-bottom: 12px; }
+  .hero .location { font-size: 14px; color: var(--text-dim); margin-bottom: 36px; }
+  .hero-links { display: flex; gap: 14px; margin-bottom: 56px; }
+  .btn { padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: all 0.2s; border: 1px solid var(--border); display: inline-block; }
+  .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .btn-primary:hover { background: #0B5443; }
+  .btn-secondary { background: transparent; color: var(--text); }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+  .layer-stack { display: flex; flex-direction: column; gap: 3px; max-width: 620px; }
+  .layer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 22px; border-radius: 6px; opacity: 0; transform: translateX(-16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .layer.visible { opacity: 1; transform: translateX(0); }
+  .layer-1 { background: var(--teal-light); }
+  .layer-2 { background: #CFEDE0; }
+  .layer-3 { background: #ACDFCB; }
+  .layer .name { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: #085041; }
+  .layer .stack-tech { font-size: 12.5px; color: #0B5443; }
+
+  .fade-section { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--teal); letter-spacing: 0.06em; margin-bottom: 10px; }
+  h2.section-title { font-family: var(--font-display); font-size: 32px; font-weight: 500; margin-bottom: 36px; max-width: 640px; }
+
+  blockquote {
+    font-family: var(--font-display); font-size: 22px; font-style: italic; font-weight: 400;
+    color: var(--teal); border-left: 3px solid var(--teal); padding-left: 22px; margin-bottom: 28px; max-width: 620px;
+  }
+  .about-text { color: var(--text-dim); max-width: 680px; }
+  .about-text p { margin-bottom: 16px; font-size: 16px; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .skill-card h3 { font-family: var(--font-body); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .skill-card p { font-size: 13px; color: var(--text-dim); }
+
+  .feature-block { margin-bottom: 70px; }
+  .feature-block > p { color: var(--text-dim); max-width: 680px; margin-bottom: 28px; font-size: 16px; }
+  .feature-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+  .feature-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .feature-card p { font-size: 13.5px; color: var(--text-dim); }
+
+  .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .stat-card { background: var(--teal-light); border-radius: 10px; padding: 24px; }
+  .stat-card .num { font-family: var(--font-display); font-size: 30px; font-weight: 500; color: #085041; }
+  .stat-card .label { font-size: 13.5px; color: #0B5443; margin-top: 4px; }
+
+  .exp-block { margin-bottom: 60px; }
+  .exp-header { margin-bottom: 8px; }
+  .exp-header h3 { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
+  .exp-meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-dim); margin-bottom: 14px; }
+  .exp-summary { color: var(--text-dim); font-size: 15px; max-width: 680px; margin-bottom: 24px; }
+  .exp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .exp-card h4 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+  .exp-card p { font-size: 13px; color: var(--text-dim); }
+
+  .edu-item { display: flex; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--teal); min-width: 150px; }
+  .edu-item .school { font-family: var(--font-display); font-size: 17px; font-weight: 500; }
+  .edu-item .degree { font-size: 14px; color: var(--text-dim); margin-top: 2px; }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .contact-card .label { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .contact-card .value { font-size: 14.5px; }
+
+  footer { text-align: center; padding: 40px 24px; color: var(--text-dim); font-size: 13px; border-top: 1px solid var(--border); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-section, .layer { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Kavish</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">SOFTWARE ENGINEER</div>
+    <h1>Kavishkaveni Mahendran</h1>
+    <p class="tagline">Building systems that touch every layer of the stack — mobile down to infrastructure.</p>
+    <p class="location">Kandy District, Central Province, Sri Lanka</p>
+    <div class="hero-links">
+      <a href="mailto:mahendrankavishkaveni@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="https://linkedin.com/in/kavishkaveni-mahendran-155ba6281" class="btn btn-secondary" target="_blank">LinkedIn</a>
+    </div>
+    <div class="layer-stack" id="layerStack">
+      <div class="layer layer-1"><span class="name">mobile</span><span class="stack-tech">Flutter · Dart</span></div>
+      <div class="layer layer-2"><span class="name">backend</span><span class="stack-tech">FastAPI · Rust · Axum</span></div>
+      <div class="layer layer-3"><span class="name">infrastructure</span><span class="stack-tech">Kubernetes · AWS · GCP</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="fade-section">
+  <div class="section-eyebrow">About</div>
+  <blockquote>"I like taking systems apart to understand how they actually work, then putting them back together, better."</blockquote>
+  <div class="about-text">
+    <p>I'm a Software Engineer at QCETL, working across a full product platform: Flutter on mobile, Python/FastAPI and Rust microservices on the backend, and Next.js on the admin side. I help teams ship features that touch every layer of the stack, not just "my part" of it, which means I end up debugging things end to end, from a UI glitch down to a database query or a broken deployment.</p>
+    <p>Some of what I've built recently: a cloud-native event platform running on Kubernetes with real Blue-Green deployments and automated CI/CD, including migrating the whole thing live from AWS to GCP mid-project when I lost account access, and keeping it running. On the data side, I've built an NLP pipeline analyzing 80,000 real Reddit posts, comparing tokenization strategies and fine-tuning transformer models for classification.</p>
+    <p>I'm currently doing an MSc in Big Data Analytics alongside my day job, because I like being a little uncomfortable. That's usually where the actual learning happens.</p>
+  </div>
+</section>
+
+<section id="skills" class="fade-section">
+  <div class="section-eyebrow">Top skills</div>
+  <h2 class="section-title">What I reach for most</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><h3>Flutter</h3><p>Cross-platform mobile development for iOS and Android</p></div>
+    <div class="skill-card"><h3>FastAPI</h3><p>Modern Python framework for building RESTful APIs</p></div>
+    <div class="skill-card"><h3>Rust / Axum</h3><p>High-performance backend services</p></div>
+    <div class="skill-card"><h3>Kubernetes</h3><p>Container orchestration for cloud-native deployments</p></div>
+    <div class="skill-card"><h3>OAuth / JWT</h3><p>Authentication and authorization for secure systems</p></div>
+    <div class="skill-card"><h3>Firebase Cloud Messaging</h3><p>Push notification delivery across mobile platforms</p></div>
+  </div>
+</section>
+
+<section id="work" class="fade-section">
+  <div class="section-eyebrow">Featured work</div>
+  <h2 class="section-title">Platform engineering, end to end</h2>
+
+  <div class="feature-block">
+    <p>Built a cloud-native event platform running on Kubernetes with real Blue-Green deployments and automated CI/CD, not just the theory. Migrated the whole thing live from AWS to GCP mid-project when account access was lost, and kept it running throughout — spanning Flutter on mobile, FastAPI and Rust microservices on the backend, and Next.js on the admin side.</p>
+    <div class="feature-cards">
+      <div class="feature-card"><h4>Blue-Green deployments</h4><p>Zero-downtime releases on Kubernetes with automated CI/CD pipelines</p></div>
+      <div class="feature-card"><h4>Live cloud migration</h4><p>Migrated an active platform from AWS to GCP mid-project without downtime</p></div>
+      <div class="feature-card"><h4>Full-stack ownership</h4><p>Features that touch every layer — Flutter, FastAPI, Rust, Next.js</p></div>
+    </div>
+  </div>
+
+  <div class="feature-block">
+    <p>On the data side, built an NLP pipeline analyzing 80,000 real Reddit posts, comparing tokenization strategies and fine-tuning transformer models for classification — part of an MSc pursued alongside full-time work.</p>
+    <div class="stat-cards">
+      <div class="stat-card"><div class="num">80,000</div><div class="label">Reddit posts analyzed</div></div>
+      <div class="stat-card"><div class="num">RoBERTa / BERT</div><div class="label">Fine-tuned for text classification</div></div>
+    </div>
+  </div>
+
+  <div class="exp-block">
+    <div class="exp-header"><h3>Associate Software Engineer, QCETL</h3></div>
+    <div class="exp-meta">FEBRUARY 2026 — PRESENT · COLOMBO</div>
+    <p class="exp-summary">Promoted after the internship, taking on continued ownership across the QC POS platform while extending the PAM remote access solution built during that time.</p>
+    <div class="exp-cards">
+      <div class="exp-card"><h4>AI-powered analytics microservice</h4><p>Built from scratch in FastAPI, shipping 8 report features including profit-margin ranking and a GPT-4o-mini chat assistant, plus the connected Flutter frontend.</p></div>
+      <div class="exp-card"><h4>Real-time VoIP call notifications</h4><p>Connected Asterisk to Firebase Cloud Messaging and native call UI, letting staff answer calls directly from the app.</p></div>
+      <div class="exp-card"><h4>Apple Sign-In integration</h4><p>Implemented end to end across Python backend, React UI, and Flutter, with manual ES256 JWT generation and Apple key verification.</p></div>
+      <div class="exp-card"><h4>Card payment integration</h4><p>Shipped a full PayHere integration for takeaway ordering via a dedicated Rust microservice.</p></div>
+      <div class="exp-card"><h4>30-day free trial system</h4><p>Designed across two microservices, including an automated hourly job to manage trial expiry.</p></div>
+    </div>
+  </div>
+
+  <div class="exp-block">
+    <div class="exp-header"><h3>Intern Software Engineer, QCETL</h3></div>
+    <div class="exp-meta">JULY 2025 — JANUARY 2026 · COLOMBO</div>
+    <p class="exp-summary">Contributed across a multi-product platform spanning 12-13 modules and microservices — Flutter, FastAPI, Rust/Axum, and Next.js — working on features, backend development, and debugging throughout.</p>
+    <div class="exp-cards">
+      <div class="exp-card"><h4>PAM solution</h4><p>Built a Privileged Access Management system for secure RDP, SSH, and web access over VPN, with mobile port forwarding.</p></div>
+      <div class="exp-card"><h4>Security remediation</h4><p>Eliminated plaintext password storage and fixed 53 unsafe null force-unwraps across the Flutter codebase.</p></div>
+      <div class="exp-card"><h4>Offline sync and returns</h4><p>Resolved a race-condition logout bug and built a Returns and Refunds system with partial refunds and tax recalculation.</p></div>
+      <div class="exp-card"><h4>Play Store and RBAC</h4><p>Led the Google Play submission for the POS app and built a role-based access system for staff/table access.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="fade-section">
+  <div class="section-eyebrow">Education</div>
+  <h2 class="section-title">Learning, alongside the work</h2>
+  <div class="edu-item">
+    <div class="edu-date">MAY 2026 — MAY 2028</div>
+    <div><div class="school">Informatics Institute of Technology (IIT Campus)</div><div class="degree">Master of Science, Big Data Analytics — pursued alongside full-time work</div></div>
+  </div>
+  <div class="edu-item">
+    <div class="edu-date">AUG 2022 — APR 2025</div>
+    <div><div class="school">PSGR Krishnammal College for Women</div><div class="degree">Bachelor of Computer Application, Computer Engineering</div></div>
+  </div>
+</section>
+
+<section id="contact" class="fade-section">
+  <div class="section-eyebrow">Let's talk</div>
+  <h2 class="section-title">Building something that needs someone who can move across the whole stack?</h2>
+  <div class="contact-grid">
+    <div class="contact-card"><div class="label">Email</div><div class="value">mahendrankavishkaveni@gmail.com</div></div>
+    <div class="contact-card"><div class="label">LinkedIn</div><div class="value">/in/kavishkaveni-mahendran</div></div>
+    <div class="contact-card"><div class="label">Location</div><div class="value">Kandy District, Sri Lanka</div></div>
+  </div>
+  <div class="hero-links">
+    <a href="mailto:mahendrankavishkaveni@gmail.com" class="btn btn-primary">Email me</a>
+    <a href="https://linkedin.com/in/kavishkaveni-mahendran-155ba6281" class="btn btn-secondary" target="_blank">View LinkedIn</a>
+  </div>
+</section>
+
+<footer>&copy; 2026 Kavishkaveni Mahendran</footer>
+
+<script>
+  const faders = document.querySelectorAll('.fade-section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  faders.forEach(el => observer.observe(el));
+
+  const layers = document.querySelectorAll('.layer');
+  layers.forEach((el, i) => setTimeout(() => el.classList.add('visible'), 300 + i * 180));
+</script>
+
+</body>
+</html>
