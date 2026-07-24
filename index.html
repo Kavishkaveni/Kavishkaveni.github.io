@@ -9,14 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F7F8F5;
+    --bg: #F5F7FB;
     --surface: #FFFFFF;
-    --border: #E3E4DB;
-    --text: #16211D;
-    --text-dim: #5C685F;
-    --teal: #0F6E56;
-    --teal-light: #E1F5EE;
-    --teal-mid: #1D9E75;
+    --border: #E1E5F0;
+    --text: #131A2B;
+    --text-dim: #5B6478;
+    --accent: #1E3A8A;
+    --accent-light: #E0E7FB;
+    --accent-mid: #3355C4;
+    --accent-dark: #142868;
     --font-display: 'Fraunces', serif;
     --font-body: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
@@ -31,66 +32,59 @@
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 20px 64px; background: rgba(247, 248, 245, 0.9);
+    padding: 20px 64px; background: rgba(245, 247, 251, 0.9);
     backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
   }
   nav .logo { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
   nav ul { display: flex; gap: 34px; list-style: none; }
   nav ul li a { font-size: 13.5px; color: var(--text-dim); transition: color 0.2s; }
-  nav ul li a:hover { color: var(--teal); }
+  nav ul li a:hover { color: var(--accent); }
   @media (max-width: 900px) { nav { padding: 16px 24px; } nav ul { display: none; } }
 
-  /* Hero */
-  .hero { min-height: 95vh; display: flex; align-items: center; padding: 140px 64px 60px; position: relative; }
+  .hero { min-height: 95vh; display: flex; align-items: center; padding: 140px 64px 60px; }
   .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; width: 100%; }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
-  .eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--teal); letter-spacing: 0.08em; margin-bottom: 20px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 20px; }
   .hero h1 { font-family: var(--font-display); font-size: clamp(38px, 5.2vw, 72px); font-weight: 500; line-height: 1.06; margin-bottom: 22px; }
   .hero p.tagline { font-size: 19px; color: var(--text-dim); max-width: 560px; margin-bottom: 12px; }
   .hero .location { font-size: 14px; color: var(--text-dim); margin-bottom: 36px; }
   .hero-links { display: flex; gap: 14px; flex-wrap: wrap; }
   .btn { padding: 13px 26px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: all 0.2s; border: 1px solid var(--border); display: inline-block; }
-  .btn-primary { background: var(--teal); color: #fff; border-color: var(--teal); }
-  .btn-primary:hover { background: #0B5443; transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
   .btn-secondary { background: transparent; color: var(--text); }
-  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-  /* Animated hero graphic */
-  .hero-visual { position: relative; height: 420px; }
-  .orbit-svg { width: 100%; height: 100%; }
-  .orbit-ring { fill: none; stroke: var(--border); stroke-width: 1; }
-  .orbit-node { transform-origin: center; }
-  .orbit-node circle { fill: var(--teal-light); stroke: var(--teal-mid); stroke-width: 1.5; }
-  .orbit-node text { font-family: var(--font-mono); font-size: 10.5px; fill: #085041; }
-  .orbit-1 { animation: spin1 22s linear infinite; }
-  .orbit-2 { animation: spin2 30s linear infinite; }
-  .orbit-3 { animation: spin3 38s linear infinite reverse; }
-  @keyframes spin1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  @keyframes spin2 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  @keyframes spin3 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .orbit-node .counter-spin { animation: counterspin 22s linear infinite; transform-origin: center; }
-  .orbit-2 .counter-spin { animation-duration: 30s; }
-  .orbit-3 .counter-spin { animation-duration: 38s; animation-direction: normal; }
-  @keyframes counterspin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
-  .core-circle { fill: var(--teal); animation: pulse 3s ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { r: 34; opacity: 1; } 50% { r: 38; opacity: 0.85; } }
+  .hero-visual { position: relative; height: 440px; display: flex; align-items: center; justify-content: center; }
+  .dev-illustration { width: 100%; max-width: 380px; animation: floatY 4s ease-in-out infinite; }
+  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+  .float-badge {
+    position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+    padding: 8px 16px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent-dark);
+    box-shadow: 0 6px 18px rgba(30, 58, 138, 0.1); animation: floatBadge 5s ease-in-out infinite;
+  }
+  .badge-1 { top: 6%; left: 0%; animation-delay: 0s; }
+  .badge-2 { top: 32%; right: 0%; animation-delay: 1.2s; }
+  .badge-3 { bottom: 22%; left: 4%; animation-delay: 2.1s; }
+  .badge-4 { bottom: 2%; right: 8%; animation-delay: 0.6s; }
+  @keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
   .fade-section { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .fade-section.visible { opacity: 1; transform: translateY(0); }
 
-  .section-eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--teal); letter-spacing: 0.06em; margin-bottom: 10px; }
+  .section-eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 10px; }
   h2.section-title { font-family: var(--font-display); font-size: 34px; font-weight: 500; margin-bottom: 40px; max-width: 720px; }
 
   blockquote {
     font-family: var(--font-display); font-size: 23px; font-style: italic; font-weight: 400;
-    color: var(--teal); border-left: 3px solid var(--teal); padding-left: 24px; margin-bottom: 30px; max-width: 700px;
+    color: var(--accent); border-left: 3px solid var(--accent); padding-left: 24px; margin-bottom: 30px; max-width: 700px;
   }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
   @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
   .about-text { color: var(--text-dim); }
   .about-text p { margin-bottom: 16px; font-size: 16px; }
 
-  /* Skills */
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
   .skill-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px;
@@ -98,11 +92,10 @@
     opacity: 0; transform: translateY(14px);
   }
   .skill-card.visible { opacity: 1; transform: translateY(0); }
-  .skill-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 8px 20px rgba(15, 110, 86, 0.1); }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 20px rgba(30, 58, 138, 0.1); }
   .skill-card h3 { font-family: var(--font-body); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
   .skill-card p { font-size: 13px; color: var(--text-dim); }
 
-  /* Feature block */
   .feature-block { margin-bottom: 80px; }
   .feature-block > p { color: var(--text-dim); max-width: 760px; margin-bottom: 28px; font-size: 16px; }
   .feature-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
@@ -112,17 +105,16 @@
   .feature-card p { font-size: 13.5px; color: var(--text-dim); }
 
   .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .stat-card { background: var(--teal-light); border-radius: 10px; padding: 26px; }
-  .stat-card .num { font-family: var(--font-display); font-size: 32px; font-weight: 500; color: #085041; }
-  .stat-card .label { font-size: 13.5px; color: #0B5443; margin-top: 4px; }
+  .stat-card { background: var(--accent-light); border-radius: 10px; padding: 26px; }
+  .stat-card .num { font-family: var(--font-display); font-size: 32px; font-weight: 500; color: var(--accent-dark); }
+  .stat-card .label { font-size: 13.5px; color: var(--accent-mid); margin-top: 4px; }
 
-  /* Experience */
   .exp-block { margin-bottom: 64px; }
   .exp-header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
   .exp-header h3 { font-family: var(--font-display); font-size: 23px; font-weight: 500; }
   .highlight-badge {
-    font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: #085041;
-    background: var(--teal-light); padding: 4px 10px; border-radius: 20px; letter-spacing: 0.02em;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--accent-dark);
+    background: var(--accent-light); padding: 4px 10px; border-radius: 20px; letter-spacing: 0.02em;
   }
   .exp-meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-dim); margin-bottom: 14px; }
   .exp-summary { color: var(--text-dim); font-size: 15px; max-width: 760px; margin-bottom: 26px; }
@@ -131,37 +123,40 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px;
     position: relative; transition: transform 0.25s, border-color 0.25s;
   }
-  .exp-card:hover { transform: translateY(-3px); border-color: var(--teal); }
+  .exp-card:hover { transform: translateY(-3px); border-color: var(--accent); }
   .exp-card.key::before {
     content: "KEY"; position: absolute; top: -9px; left: 18px; font-family: var(--font-mono);
-    font-size: 10px; font-weight: 500; background: var(--teal); color: #fff; padding: 2px 8px; border-radius: 10px; letter-spacing: 0.04em;
+    font-size: 10px; font-weight: 500; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 10px; letter-spacing: 0.04em;
   }
   .exp-card h4 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
   .exp-card p { font-size: 13px; color: var(--text-dim); }
 
-  /* Education */
   .edu-item { display: flex; gap: 28px; padding: 22px 0; border-bottom: 1px solid var(--border); }
   .edu-item:last-child { border-bottom: none; }
   @media (max-width: 700px) { .edu-item { flex-direction: column; gap: 6px; } }
-  .edu-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--teal); min-width: 160px; flex-shrink: 0; }
+  .edu-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); min-width: 160px; flex-shrink: 0; }
   .edu-item .school { font-family: var(--font-display); font-size: 18px; font-weight: 500; }
   .edu-item .degree { font-size: 14px; color: var(--text-dim); margin-top: 2px; }
 
-  /* Contact */
-  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 36px; max-width: 900px; }
-  .contact-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px;
-    transition: transform 0.25s, border-color 0.25s;
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 36px; width: 100%;
   }
-  .contact-card.linkable:hover { transform: translateY(-3px); border-color: var(--teal); }
-  .contact-card .label { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-  .contact-card .value { font-size: 15px; }
-  .contact-card.linkable .value { color: var(--teal); font-weight: 500; }
+  @media (max-width: 1100px) { .contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 460px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 16px;
+    transition: transform 0.25s, border-color 0.25s; overflow: hidden;
+  }
+  .contact-card.linkable:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .contact-card .label { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .contact-card .value { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .contact-card.linkable .value { color: var(--accent); font-weight: 500; }
 
   footer { text-align: center; padding: 44px 24px; color: var(--text-dim); font-size: 13px; border-top: 1px solid var(--border); }
 
   @media (prefers-reduced-motion: reduce) {
-    .fade-section, .skill-card, .orbit-1, .orbit-2, .orbit-3, .core-circle, .counter-spin { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+    .fade-section, .skill-card, .dev-illustration, .float-badge { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -173,7 +168,7 @@
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -193,42 +188,30 @@
       </div>
     </div>
     <div class="hero-visual">
-      <svg class="orbit-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
-        <circle class="orbit-ring" cx="210" cy="210" r="70"/>
-        <circle class="orbit-ring" cx="210" cy="210" r="130"/>
-        <circle class="orbit-ring" cx="210" cy="210" r="190"/>
-        <circle class="core-circle" cx="210" cy="210" r="34"/>
-        <text x="210" y="215" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#fff">KM</text>
-
-        <g class="orbit-1" style="transform-origin: 210px 210px;">
-          <g class="orbit-node" transform="translate(210,140)">
-            <g class="counter-spin">
-              <circle r="26"/><text text-anchor="middle" dy="4">Flutter</text>
-            </g>
-          </g>
-        </g>
-        <g class="orbit-2" style="transform-origin: 210px 210px;">
-          <g class="orbit-node" transform="translate(340,210)">
-            <g class="counter-spin">
-              <circle r="28"/><text text-anchor="middle" dy="4">FastAPI</text>
-            </g>
-          </g>
-          <g class="orbit-node" transform="translate(80,210)">
-            <g class="counter-spin">
-              <circle r="26"/><text text-anchor="middle" dy="4">Rust</text>
-            </g>
-          </g>
-        </g>
-        <g class="orbit-3" style="transform-origin: 210px 210px;">
-          <g class="orbit-node" transform="translate(210,20)">
-            <g class="counter-spin">
-              <circle r="28"/><text text-anchor="middle" dy="4">K8s</text>
-            </g>
-          </g>
-          <g class="orbit-node" transform="translate(340,20) rotate(60 210 210)" transform-origin="210 210">
-            <g class="counter-spin"><circle r="24"/><text text-anchor="middle" dy="4">GCP</text></g>
-          </g>
-        </g>
+      <div class="float-badge badge-1">Flutter</div>
+      <div class="float-badge badge-2">FastAPI</div>
+      <div class="float-badge badge-3">Rust</div>
+      <div class="float-badge badge-4">Kubernetes</div>
+      <svg class="dev-illustration" viewBox="0 0 340 400" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="170" cy="370" rx="120" ry="16" fill="#DCE3F5"/>
+        <rect x="70" y="230" width="200" height="110" rx="14" fill="#1E3A8A"/>
+        <rect x="85" y="245" width="170" height="80" rx="6" fill="#EAF0FE"/>
+        <rect x="95" y="255" width="150" height="8" rx="2" fill="#3355C4"/>
+        <rect x="95" y="270" width="110" height="8" rx="2" fill="#AFC0EE"/>
+        <rect x="95" y="285" width="130" height="8" rx="2" fill="#AFC0EE"/>
+        <rect x="95" y="300" width="90" height="8" rx="2" fill="#3355C4"/>
+        <circle cx="170" cy="150" r="58" fill="#F2C9A0"/>
+        <path d="M112 130 Q112 70 170 70 Q228 70 228 130 L228 150 Q228 110 170 108 Q112 110 112 150 Z" fill="#2A2440"/>
+        <path d="M112 140 Q100 190 118 232 L130 232 Q120 190 128 150 Z" fill="#2A2440"/>
+        <path d="M228 140 Q240 190 222 232 L210 232 Q220 190 212 150 Z" fill="#2A2440"/>
+        <circle cx="150" cy="152" r="5" fill="#22283A"/>
+        <circle cx="190" cy="152" r="5" fill="#22283A"/>
+        <path d="M155 172 Q170 182 185 172" stroke="#B5764F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M96 232 Q170 210 244 232 L250 300 Q170 320 90 300 Z" fill="#3355C4"/>
+        <path d="M120 232 L110 190 Q170 175 230 190 L220 232 Z" fill="#EAF0FE"/>
+        <circle cx="170" cy="205" r="4" fill="#3355C4"/>
+        <rect x="60" y="255" width="34" height="14" rx="7" fill="#F2C9A0"/>
+        <rect x="246" y="255" width="34" height="14" rx="7" fill="#F2C9A0"/>
       </svg>
     </div>
   </div>
@@ -273,7 +256,7 @@
   </div>
 </section>
 
-<section id="work" class="fade-section">
+<section class="fade-section">
   <div class="section-eyebrow">Featured work</div>
   <h2 class="section-title">Platform engineering, end to end</h2>
 
@@ -293,6 +276,11 @@
       <div class="stat-card"><div class="num">RoBERTa / BERT</div><div class="label">Fine-tuned for text classification</div></div>
     </div>
   </div>
+</section>
+
+<section id="experience" class="fade-section">
+  <div class="section-eyebrow">Career</div>
+  <h2 class="section-title">Working Experience</h2>
 
   <div class="exp-block">
     <div class="exp-header">
@@ -383,7 +371,7 @@
 
   const skillCards = document.querySelectorAll('.skill-card');
   const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, groupIdx) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const idx = Array.from(skillCards).indexOf(entry.target);
         setTimeout(() => entry.target.classList.add('visible'), idx * 40);
