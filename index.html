@@ -55,19 +55,33 @@
   .btn-secondary { background: transparent; color: var(--text); }
   .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-  .hero-visual { position: relative; height: 440px; display: flex; align-items: center; justify-content: center; }
-  .dev-illustration { width: 100%; max-width: 380px; animation: floatY 4s ease-in-out infinite; }
-  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  .hero-visual { position: relative; height: 460px; display: flex; align-items: center; justify-content: center; }
+  .dev-illustration { width: 100%; max-width: 400px; animation: floatY 4.5s ease-in-out infinite; }
+  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  .wave-hand { transform-origin: 210px 300px; animation: wave 1.6s ease-in-out infinite; }
+  @keyframes wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(6deg); } }
+
+  .steam path { animation: steamRise 2.4s ease-in-out infinite; transform-origin: bottom; }
+  .steam path:nth-child(2) { animation-delay: 0.5s; }
+  .steam path:nth-child(3) { animation-delay: 1s; }
+  @keyframes steamRise { 0% { opacity: 0; transform: translateY(0) scaleY(0.7); } 40% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-14px) scaleY(1.1); } }
+
+  .leaf-sway { transform-origin: bottom center; animation: sway 3.2s ease-in-out infinite; }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+  .blink-eye { animation: blink 4s ease-in-out infinite; transform-origin: center; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 
   .float-badge {
     position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
     padding: 8px 16px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent-dark);
     box-shadow: 0 6px 18px rgba(30, 58, 138, 0.1); animation: floatBadge 5s ease-in-out infinite;
   }
-  .badge-1 { top: 6%; left: 0%; animation-delay: 0s; }
-  .badge-2 { top: 32%; right: 0%; animation-delay: 1.2s; }
-  .badge-3 { bottom: 22%; left: 4%; animation-delay: 2.1s; }
-  .badge-4 { bottom: 2%; right: 8%; animation-delay: 0.6s; }
+  .badge-1 { top: 4%; left: -2%; animation-delay: 0s; }
+  .badge-2 { top: 30%; right: -4%; animation-delay: 1.2s; }
+  .badge-3 { bottom: 18%; left: -2%; animation-delay: 2.1s; }
+  .badge-4 { bottom: 0%; right: 4%; animation-delay: 0.6s; }
   @keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
   .fade-section { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
@@ -156,7 +170,7 @@
   footer { text-align: center; padding: 44px 24px; color: var(--text-dim); font-size: 13px; border-top: 1px solid var(--border); }
 
   @media (prefers-reduced-motion: reduce) {
-    .fade-section, .skill-card, .dev-illustration, .float-badge { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+    .fade-section, .skill-card, .dev-illustration, .float-badge, .wave-hand, .steam path, .leaf-sway, .blink-eye { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -192,26 +206,76 @@
       <div class="float-badge badge-2">FastAPI</div>
       <div class="float-badge badge-3">Rust</div>
       <div class="float-badge badge-4">Kubernetes</div>
-      <svg class="dev-illustration" viewBox="0 0 340 400" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="170" cy="370" rx="120" ry="16" fill="#DCE3F5"/>
-        <rect x="70" y="230" width="200" height="110" rx="14" fill="#1E3A8A"/>
-        <rect x="85" y="245" width="170" height="80" rx="6" fill="#EAF0FE"/>
-        <rect x="95" y="255" width="150" height="8" rx="2" fill="#3355C4"/>
-        <rect x="95" y="270" width="110" height="8" rx="2" fill="#AFC0EE"/>
-        <rect x="95" y="285" width="130" height="8" rx="2" fill="#AFC0EE"/>
-        <rect x="95" y="300" width="90" height="8" rx="2" fill="#3355C4"/>
-        <circle cx="170" cy="150" r="58" fill="#F2C9A0"/>
-        <path d="M112 130 Q112 70 170 70 Q228 70 228 130 L228 150 Q228 110 170 108 Q112 110 112 150 Z" fill="#2A2440"/>
-        <path d="M112 140 Q100 190 118 232 L130 232 Q120 190 128 150 Z" fill="#2A2440"/>
-        <path d="M228 140 Q240 190 222 232 L210 232 Q220 190 212 150 Z" fill="#2A2440"/>
-        <circle cx="150" cy="152" r="5" fill="#22283A"/>
-        <circle cx="190" cy="152" r="5" fill="#22283A"/>
-        <path d="M155 172 Q170 182 185 172" stroke="#B5764F" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M96 232 Q170 210 244 232 L250 300 Q170 320 90 300 Z" fill="#3355C4"/>
-        <path d="M120 232 L110 190 Q170 175 230 190 L220 232 Z" fill="#EAF0FE"/>
-        <circle cx="170" cy="205" r="4" fill="#3355C4"/>
-        <rect x="60" y="255" width="34" height="14" rx="7" fill="#F2C9A0"/>
-        <rect x="246" y="255" width="34" height="14" rx="7" fill="#F2C9A0"/>
+
+      <svg class="dev-illustration" viewBox="0 0 360 420" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="180" cy="400" rx="140" ry="14" fill="#DCE3F5"/>
+
+        <!-- potted plant -->
+        <g class="leaf-sway">
+          <rect x="26" y="330" width="34" height="28" rx="4" fill="#C7D2F0"/>
+          <path d="M43 330 Q20 300 30 270 Q55 290 43 330 Z" fill="#3355C4"/>
+          <path d="M43 330 Q66 295 58 265 Q35 285 43 330 Z" fill="#1E3A8A"/>
+        </g>
+
+        <!-- desk -->
+        <rect x="60" y="300" width="260" height="16" rx="4" fill="#EAF0FE"/>
+        <rect x="70" y="316" width="10" height="60" fill="#C7D2F0"/>
+        <rect x="290" y="316" width="10" height="60" fill="#C7D2F0"/>
+
+        <!-- coffee mug + steam -->
+        <g>
+          <rect x="270" y="272" width="30" height="26" rx="5" fill="#142868"/>
+          <path d="M300 278 q10 2 10 10 q0 8 -10 8" stroke="#142868" stroke-width="4" fill="none"/>
+          <g class="steam">
+            <path d="M278 268 q-4 -8 0 -14" stroke="#AFC0EE" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M286 268 q-4 -8 0 -14" stroke="#AFC0EE" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M294 268 q-4 -8 0 -14" stroke="#AFC0EE" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- chair back -->
+        <rect x="130" y="180" width="120" height="140" rx="26" fill="#22283A"/>
+
+        <!-- body / hoodie -->
+        <path d="M108 300 Q180 270 252 300 L258 380 Q180 400 102 380 Z" fill="#1E3A8A"/>
+        <path d="M140 300 L130 250 Q180 232 230 250 L220 300 Z" fill="#EAF0FE"/>
+        <circle cx="180" cy="270" r="4" fill="#3355C4"/>
+
+        <!-- arms -->
+        <rect x="96" y="300" width="30" height="16" rx="8" fill="#F2C9A0"/>
+        <rect x="234" y="300" width="30" height="16" rx="8" fill="#F2C9A0"/>
+
+        <!-- waving hand -->
+        <g class="wave-hand">
+          <rect x="200" y="230" width="16" height="60" rx="8" fill="#1E3A8A"/>
+          <circle cx="208" cy="222" r="14" fill="#F2C9A0"/>
+        </g>
+
+        <!-- head -->
+        <circle cx="180" cy="190" r="52" fill="#F2C9A0"/>
+        <path d="M128 172 Q128 118 180 118 Q232 118 232 172 L232 190 Q232 154 180 152 Q128 154 128 190 Z" fill="#2A2440"/>
+        <circle cx="180" cy="120" r="20" fill="#2A2440"/>
+        <path d="M132 182 Q122 224 138 260 L148 260 Q140 224 146 190 Z" fill="#2A2440"/>
+        <path d="M228 182 Q238 224 222 260 L212 260 Q220 224 214 190 Z" fill="#2A2440"/>
+
+        <!-- glasses -->
+        <circle cx="162" cy="192" r="16" fill="none" stroke="#142868" stroke-width="3"/>
+        <circle cx="198" cy="192" r="16" fill="none" stroke="#142868" stroke-width="3"/>
+        <line x1="178" y1="192" x2="182" y2="192" stroke="#142868" stroke-width="3"/>
+
+        <!-- eyes -->
+        <g class="blink-eye"><circle cx="162" cy="192" r="4" fill="#22283A"/></g>
+        <g class="blink-eye"><circle cx="198" cy="192" r="4" fill="#22283A"/></g>
+
+        <!-- smile -->
+        <path d="M166 210 Q180 220 194 210" stroke="#B5764F" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+        <!-- laptop -->
+        <rect x="150" y="286" width="80" height="52" rx="6" fill="#EAF0FE" stroke="#C7D2F0" stroke-width="2"/>
+        <rect x="158" y="294" width="64" height="6" rx="1.5" fill="#3355C4"/>
+        <rect x="158" y="304" width="46" height="6" rx="1.5" fill="#AFC0EE"/>
+        <rect x="158" y="314" width="54" height="6" rx="1.5" fill="#AFC0EE"/>
+        <rect x="158" y="324" width="36" height="6" rx="1.5" fill="#3355C4"/>
       </svg>
     </div>
   </div>
