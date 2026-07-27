@@ -12,6 +12,7 @@
     --bg: #FFFFFF;
     --text: #131A2B;
     --text-dim: #6B7280;
+    --border: #ECEDF0;
     --accent: #1E3A8A;
     --font-display: 'Fraunces', serif;
     --font-body: 'Inter', sans-serif;
@@ -21,105 +22,102 @@
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
   a { color: inherit; text-decoration: none; }
-  section { padding: 70px 48px; width: 100%; }
-  @media (max-width: 900px) { section { padding: 50px 22px; } }
+  section { padding: 90px 48px; max-width: 980px; margin: 0 auto; }
+  @media (max-width: 900px) { section { padding: 56px 22px; } }
 
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
     padding: 16px 48px; background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
   }
   nav .logo { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
   nav ul { display: flex; gap: 28px; list-style: none; align-items: center; }
   nav ul li a { font-size: 13.5px; color: var(--text-dim); transition: color 0.2s; }
   nav ul li a:hover { color: var(--accent); }
-  nav .icon-link svg { width: 20px; height: 20px; display: block; transition: transform 0.2s; }
-  nav .icon-link:hover svg { transform: scale(1.15); }
+  nav .icon-link { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500; color: var(--text); }
+  nav .icon-link svg { width: 18px; height: 18px; }
   @media (max-width: 900px) { nav { padding: 14px 20px; } nav ul li:not(.icon-link) { display: none; } }
 
-  /* Buttons — one style, animated */
   .btn {
     padding: 14px 30px; border-radius: 980px; font-size: 15px; font-weight: 600;
-    display: inline-block; border: none; cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    display: inline-block; border: none; cursor: pointer; background: var(--accent); color: #fff;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 24px rgba(30,58,138,0.35); }
-  .btn-primary:active { transform: translateY(0) scale(0.98); }
+  .btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 24px rgba(30,58,138,0.3); }
+  .btn:active { transform: translateY(0) scale(0.98); }
 
-  /* Hero */
   .hero {
-    min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 130px 24px 60px;
+    min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 130px 24px 50px;
   }
-  .avatar {
-    width: 92px; height: 92px; margin-bottom: 24px;
-    animation: bob 3.5s ease-in-out infinite;
-  }
+  .avatar { width: 84px; height: 84px; margin-bottom: 20px; animation: bob 3.5s ease-in-out infinite; }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  .eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 14px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 12px; }
   .hero h1 {
-    font-family: var(--font-display); font-size: clamp(38px, 6.5vw, 76px); font-weight: 600; line-height: 1.05;
-    margin-bottom: 16px; background: linear-gradient(135deg, #1E3A8A, #7C3AED 50%, #DB2777);
+    font-family: var(--font-display); font-size: clamp(36px, 6vw, 68px); font-weight: 600; line-height: 1.05;
+    margin-bottom: 14px; background: linear-gradient(135deg, #1E3A8A, #7C3AED 55%, #DB2777);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .hero p.tagline { font-size: 19px; color: var(--text-dim); max-width: 560px; margin-bottom: 8px; }
-  .hero .location { font-size: 14px; color: var(--text-dim); margin-bottom: 32px; }
+  .hero p.tagline { font-size: 18px; color: var(--text-dim); max-width: 520px; margin-bottom: 6px; }
+  .hero .location { font-size: 13.5px; color: var(--text-dim); margin-bottom: 28px; }
 
-  /* Scroll reveal — Apple style: fade + rise + slight scale */
-  .reveal { opacity: 0; transform: translateY(36px) scale(0.98); transition: opacity 0.8s cubic-bezier(.16,.8,.3,1), transform 0.8s cubic-bezier(.16,.8,.3,1); }
-  .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.75s cubic-bezier(.16,.8,.3,1), transform 0.75s cubic-bezier(.16,.8,.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  .section-eyebrow { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.06em; margin-bottom: 8px; opacity: 0.85; }
-  h2.section-title { font-family: var(--font-display); font-size: 32px; font-weight: 600; margin-bottom: 28px; max-width: 700px; }
+  .section-eyebrow { font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 8px; }
+  h2.section-title { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin-bottom: 32px; max-width: 640px; }
 
-  /* Colorful full-bleed sections, Apple keynote style */
-  .gradient-section { border-radius: 28px; margin: 0 auto 24px; max-width: 1200px; padding: 64px 48px; color: #fff; }
-  @media (max-width: 900px) { .gradient-section { padding: 44px 24px; border-radius: 20px; } }
-  .g-mobile { background: linear-gradient(135deg, #0EA5E9, #2563EB); }
-  .g-backend { background: linear-gradient(135deg, #7C3AED, #C026D3); }
-  .g-cloud { background: linear-gradient(135deg, #F59E0B, #EA580C); }
-  .gradient-section .section-eyebrow { color: rgba(255,255,255,0.85); }
-  .gradient-section h2.section-title { color: #fff; }
-  .gradient-section p { color: rgba(255,255,255,0.9); }
-
-  .about-text { color: var(--text-dim); max-width: 720px; font-size: 17px; }
+  .about-text { color: var(--text-dim); font-size: 16px; max-width: 680px; }
   .about-text p { margin-bottom: 14px; }
 
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 24px; }
-  .skill-tag {
-    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; padding: 16px;
-    backdrop-filter: blur(6px); transition: transform 0.2s, background 0.2s;
+  /* Simple skill pills, one purpose only */
+  .skills-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    padding: 9px 16px; border-radius: 980px; border: 1px solid var(--border);
+    font-size: 13.5px; font-weight: 500; color: var(--text); transition: border-color 0.2s, transform 0.2s;
   }
-  .skill-tag:hover { transform: translateY(-3px); background: rgba(255,255,255,0.22); }
-  .skill-tag h3 { font-size: 14.5px; font-weight: 600; }
+  .pill:hover { border-color: var(--accent); transform: translateY(-2px); }
 
-  .exp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; }
-  .exp-card { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; padding: 20px; backdrop-filter: blur(6px); transition: transform 0.2s; }
-  .exp-card:hover { transform: translateY(-3px); }
-  .exp-card h4 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
-  .exp-card p { font-size: 13px; }
+  /* Highlight banners, headline only, no stacking */
+  .highlight-banner {
+    border-radius: 24px; padding: 44px 40px; margin-bottom: 16px; color: #fff;
+  }
+  @media (max-width: 700px) { .highlight-banner { padding: 32px 24px; border-radius: 18px; } }
+  .highlight-banner h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .highlight-banner p { font-size: 15px; opacity: 0.92; max-width: 560px; }
+  .b-mobile { background: linear-gradient(135deg, #0EA5E9, #2563EB); }
+  .b-backend { background: linear-gradient(135deg, #7C3AED, #C026D3); }
+  .b-cloud { background: linear-gradient(135deg, #F59E0B, #EA580C); }
 
-  .edu-item { display: flex; gap: 24px; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+  /* Working Experience — clean, plain, one job at a time */
+  .exp-block { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid var(--border); }
+  .exp-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exp-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .exp-top h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+  .exp-meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
+  .exp-block ul { margin-top: 12px; padding-left: 20px; color: var(--text-dim); font-size: 14.5px; }
+  .exp-block li { margin-bottom: 6px; }
+  .badge { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); background: #EEF2FF; padding: 3px 9px; border-radius: 20px; margin-left: 8px; }
+
+  .edu-item { display: flex; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--border); }
   .edu-item:last-child { border-bottom: none; }
   @media (max-width: 700px) { .edu-item { flex-direction: column; gap: 4px; } }
-  .edu-date { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); min-width: 150px; flex-shrink: 0; }
-  .edu-item .school { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
-  .edu-item .degree { font-size: 14px; color: var(--text-dim); margin-top: 2px; }
+  .edu-date { font-family: var(--font-mono); font-size: 12px; color: var(--accent); min-width: 150px; flex-shrink: 0; }
+  .edu-item .school { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+  .edu-item .degree { font-size: 13.5px; color: var(--text-dim); margin-top: 2px; }
 
-  /* Contact — only two, clean */
   .contact-section { text-align: center; padding-bottom: 90px; }
-  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
   .contact-card {
-    display: flex; align-items: center; gap: 12px; padding: 16px 28px; border-radius: 16px;
-    border: 1px solid rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px;
+    border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s;
   }
-  .contact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
-  .contact-card svg { width: 26px; height: 26px; }
-  .contact-card .label { font-weight: 600; font-size: 15px; }
+  .contact-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.06); }
+  .contact-card svg { width: 22px; height: 22px; }
+  .contact-card .label { font-weight: 600; font-size: 14px; }
 
-  footer { text-align: center; padding: 30px 24px; color: var(--text-dim); font-size: 13px; }
+  footer { text-align: center; padding: 28px 24px; color: var(--text-dim); font-size: 12.5px; }
 
   @media (prefers-reduced-motion: reduce) {
     .reveal, .avatar, .btn { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -133,11 +131,12 @@
   <div class="logo">Kavish</div>
   <ul>
     <li><a href="#about">About</a></li>
-    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
     <li class="icon-link">
-      <a href="https://github.com/Kavishkaveni" target="_blank" aria-label="GitHub">
+      <a href="https://github.com/Kavishkaveni" target="_blank" style="display:flex;align-items:center;gap:6px;">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.9-.38 2.88-.39.98.01 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55C20.71 21.38 24 17.07 24 12c0-6.35-5.15-11.5-11.5-11.5H12z"/></svg>
+        GitHub
       </a>
     </li>
   </ul>
@@ -157,11 +156,11 @@
   <h1>Kavishkaveni Mahendran</h1>
   <p class="tagline">Building systems that touch every layer of the stack, mobile down to infrastructure.</p>
   <p class="location">Kandy District, Sri Lanka</p>
-  <a href="#contact" class="btn btn-primary">Get in touch</a>
+  <a href="#contact" class="btn">Get in touch</a>
 </section>
 
 <section id="about" class="reveal">
-  <div class="section-eyebrow" style="color: var(--accent);">About</div>
+  <div class="section-eyebrow">About</div>
   <h2 class="section-title">Who I am</h2>
   <div class="about-text">
     <p>I'm a Software Engineer at QCETL, working across a full product platform: Flutter on mobile, Python/FastAPI and Rust microservices on the backend, and Next.js on the admin side. I like understanding how a system holds together end to end, not just my one piece of it.</p>
@@ -169,47 +168,78 @@
   </div>
 </section>
 
-<section id="work">
-  <div class="gradient-section g-mobile reveal">
-    <div class="section-eyebrow">Mobile & Frontend</div>
-    <h2 class="section-title">Flutter, Next.js, and everything in between</h2>
-    <p>Building cross-platform mobile apps and admin dashboards that stay in sync with the backend systems powering them.</p>
-    <div class="skills-grid">
-      <div class="skill-tag"><h3>Flutter</h3></div>
-      <div class="skill-tag"><h3>Dart</h3></div>
-      <div class="skill-tag"><h3>Next.js</h3></div>
-      <div class="skill-tag"><h3>React</h3></div>
+<section class="reveal">
+  <div class="section-eyebrow">Skills</div>
+  <h2 class="section-title">What I work with</h2>
+  <div class="skills-row">
+    <div class="pill">Flutter</div>
+    <div class="pill">Dart</div>
+    <div class="pill">Python</div>
+    <div class="pill">FastAPI</div>
+    <div class="pill">Rust</div>
+    <div class="pill">Next.js</div>
+    <div class="pill">React</div>
+    <div class="pill">Kubernetes</div>
+    <div class="pill">Docker</div>
+    <div class="pill">AWS</div>
+    <div class="pill">GCP</div>
+    <div class="pill">GitHub Actions</div>
+    <div class="pill">PostgreSQL</div>
+    <div class="pill">ClickHouse</div>
+    <div class="pill">OAuth / JWT</div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="section-eyebrow">Highlights</div>
+  <h2 class="section-title">A few things I've built</h2>
+  <div class="highlight-banner b-mobile">
+    <h3>Full-stack ownership</h3>
+    <p>Features that span Flutter, FastAPI, and Next.js, built and shipped end to end, not handed off between layers.</p>
+  </div>
+  <div class="highlight-banner b-backend">
+    <h3>AI-powered analytics microservice</h3>
+    <p>Built from scratch in FastAPI, shipping 8 report features including a GPT-4o-mini chat assistant.</p>
+  </div>
+  <div class="highlight-banner b-cloud">
+    <h3>Live cloud migration</h3>
+    <p>Migrated an active Kubernetes platform from AWS to GCP mid-project, with genuine Blue-Green deployments and zero downtime in approach.</p>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="section-eyebrow">Career</div>
+  <h2 class="section-title">Working Experience</h2>
+
+  <div class="exp-block">
+    <div class="exp-top">
+      <h3>Associate Software Engineer, QCETL <span class="badge">Current</span></h3>
+      <span class="exp-meta">FEB 2026, PRESENT · COLOMBO</span>
     </div>
+    <ul>
+      <li>Built an AI-powered analytics microservice with 8 report features, including a GPT-4o-mini chat assistant</li>
+      <li>Integrated Apple Sign-In end to end across Python, React, and Flutter with manual JWT generation</li>
+      <li>Shipped a full PayHere payment integration via a dedicated Rust microservice</li>
+      <li>Built a real-time VoIP call notification system connecting Asterisk to Firebase Cloud Messaging</li>
+    </ul>
   </div>
 
-  <div class="gradient-section g-backend reveal">
-    <div class="section-eyebrow">Backend</div>
-    <h2 class="section-title">FastAPI, Rust, and production-grade services</h2>
-    <p>From an AI-powered analytics microservice to payment integrations and JWT auth built from scratch.</p>
-    <div class="exp-cards">
-      <div class="exp-card"><h4>AI analytics microservice</h4><p>8 report features, GPT-4o-mini chat assistant, built in FastAPI</p></div>
-      <div class="exp-card"><h4>Apple Sign-In integration</h4><p>Manual ES256 JWT generation across Python, React, and Flutter</p></div>
-      <div class="exp-card"><h4>PayHere payments</h4><p>Full card payment integration via a dedicated Rust microservice</p></div>
+  <div class="exp-block">
+    <div class="exp-top">
+      <h3>Intern Software Engineer, QCETL</h3>
+      <span class="exp-meta">JUL 2025, JAN 2026 · COLOMBO</span>
     </div>
-  </div>
-
-  <div class="gradient-section g-cloud reveal">
-    <div class="section-eyebrow">Cloud & Infrastructure</div>
-    <h2 class="section-title">Kubernetes, CI/CD, and real production deployments</h2>
-    <p>Migrated a live platform from AWS to GCP mid-project, with genuine Blue-Green deployments and automated pipelines.</p>
-    <div class="skills-grid">
-      <div class="skill-tag"><h3>Kubernetes</h3></div>
-      <div class="skill-tag"><h3>Docker</h3></div>
-      <div class="skill-tag"><h3>AWS</h3></div>
-      <div class="skill-tag"><h3>GCP</h3></div>
-      <div class="skill-tag"><h3>GitHub Actions</h3></div>
-      <div class="skill-tag"><h3>Prometheus & Grafana</h3></div>
-    </div>
+    <ul>
+      <li>Contributed across a 12-13 module multi-product platform: Flutter, FastAPI, Rust/Axum, and Next.js</li>
+      <li>Built a Privileged Access Management solution for secure RDP, SSH, and web access over VPN</li>
+      <li>Eliminated a critical security vulnerability, fixing 53 unsafe null force-unwraps</li>
+      <li>Led the Google Play submission for the POS app and built a role-based access system</li>
+    </ul>
   </div>
 </section>
 
 <section id="education" class="reveal">
-  <div class="section-eyebrow" style="color: var(--accent);">Education</div>
+  <div class="section-eyebrow">Education</div>
   <h2 class="section-title">Learning, alongside the work</h2>
   <div class="edu-item">
     <div class="edu-date">MAY 2026, MAY 2028</div>
@@ -230,7 +260,7 @@
 </section>
 
 <section id="contact" class="reveal contact-section">
-  <div class="section-eyebrow" style="color: var(--accent);">Let's talk</div>
+  <div class="section-eyebrow">Let's talk</div>
   <h2 class="section-title" style="margin: 0 auto 8px;">Reach out anytime</h2>
   <div class="contact-links">
     <a href="https://linkedin.com/in/kavishkaveni-mahendran-155ba6281" target="_blank" class="contact-card">
